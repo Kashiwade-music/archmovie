@@ -1,0 +1,56 @@
+[project]
+name = "archmovie"
+version = "0.1.0"
+description = "Write narrated explainer videos in Python: script, drawings, captions and chapters in one MP4"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.1", "skia-python>=144.1"]
+keywords = ["video", "animation", "explainer", "narration", "voicevox", "skia"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Documentation",
+    "Topic :: Multimedia :: Video",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/Kashiwade-music/archmovie"
+
+[dependency-groups]
+dev = ["mypy>=1.11", "pyright>=1.1.380", "pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["uv_build>=0.11.29,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003", # narration and docs use full-width characters on purpose
+    "RUF012", # a scene's script is a plain class-level list
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "examples"]
+
+[[tool.mypy.overrides]]
+module = "skia"
+ignore_missing_imports = true
+
+[tool.pyright]
+include = ["src", "examples"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
